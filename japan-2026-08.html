@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>東京 + 長岡煙火五天四夜極致行程</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1f3c6d;
+            --secondary: #e06666;
+            --accent: #f6b26b;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-muted: #777777;
+            --danger: #cc0000;
+            --map-btn: #4285F4;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1f3c6d 0%, #2b579a 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 1.8rem; margin-bottom: 8px; font-weight: 700; letter-spacing: 1px; }
+        header p { font-size: 0.9rem; opacity: 0.9; }
+
+        /* General Info Section */
+        .info-section {
+            background: var(--card-bg);
+            margin: 15px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .info-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; border-bottom: 2px solid #eee; padding-bottom: 5px; }
+        .info-title i { margin-right: 8px; }
+        
+        .hotel-card { background: #f8f9fa; border-left: 4px solid var(--accent); padding: 15px; margin-bottom: 10px; border-radius: 4px; }
+        .hotel-name { font-weight: 700; font-size: 1.05rem; color: #111; }
+        .hotel-desc { font-size: 0.9rem; color: #555; margin-top: 5px; margin-bottom: 12px; }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            -webkit-overflow-scrolling: touch;
+        }
+        .tab-btn {
+            flex: 1;
+            min-width: 75px;
+            padding: 15px 5px;
+            border: none;
+            background: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: rgba(43, 87, 154, 0.05);
+        }
+
+        /* Container */
+        .container { max-width: 800px; margin: 0 auto; padding: 15px; }
+        .day-content { display: none; }
+        .day-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Timeline Items */
+        .timeline-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            overflow: hidden;
+            border-left: 5px solid var(--primary);
+        }
+        .timeline-item.important { border-left-color: var(--secondary); }
+        .timeline-item.option { border-left-color: #6aa84f; }
+
+        .item-body { padding: 20px; }
+        .item-time {
+            background: #e8f0fe;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .timeline-item.important .item-time { background: #fce8e6; color: var(--secondary); }
+        .timeline-item.option .item-time { background: #e6f4ea; color: #375a23; }
+
+        .item-title { font-size: 1.2rem; font-weight: 700; color: #111; margin-top: 5px; }
+        .item-route { font-size: 0.85rem; color: var(--primary); margin-bottom: 12px; font-weight: 600; }
+        .item-route i { margin-right: 5px; }
+        .item-desc { font-size: 0.95rem; color: #555; }
+        
+        /* Map Button */
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: #e8f0fe;
+            color: var(--map-btn);
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: background 0.2s;
+            border: 1px solid #c2e7ff;
+            margin-top: 10px;
+        }
+        .map-link:hover { background-color: #d3e3fd; }
+        .map-link i { margin-right: 6px; font-size: 0.95rem; }
+
+        /* Restaurant Section */
+        .restaurant-box {
+            background: #fdf6ec;
+            border: 1px dashed #f5dab1;
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 15px;
+        }
+        .restaurant-box h4 { font-size: 0.9rem; color: #b45f06; margin-bottom: 6px; display: flex; align-items: center; }
+        .restaurant-box h4 i { margin-right: 6px; }
+        .food-item { font-size: 0.88rem; margin-bottom: 6px; color: #444; }
+        .food-item:last-child { margin-bottom: 0; }
+        .tag-booking { color: var(--danger); font-weight: bold; font-size: 0.8rem; margin-left: 5px; }
+        .tag-walkin { color: #6aa84f; font-weight: bold; font-size: 0.8rem; margin-left: 5px; }
+
+        .item-desc ul { margin-left: 20px; margin-top: 8px; }
+        .item-desc li { margin-bottom: 4px; }
+
+        /* Option Switcher inside Day 2 */
+        .option-container {
+            background: #f0f4f8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .option-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: #444; text-align: center;}
+        .option-buttons { display: flex; gap: 10px; }
+        .opt-btn {
+            flex: 1;
+            padding: 10px 5px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 2px solid #ccc;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .opt-btn.active {
+            background: #6aa84f;
+            color: white;
+            border-color: #6aa84f;
+        }
+        .sub-option { display: none; }
+        .sub-option.active { display: block; }
+
+        /* Footer Info */
+        .footer-info { text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 30px; padding: 20px 0; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>東京 ＋ 長岡煙火特攻 (4人行)</h1>
+        <p>7/31 (五) ➔ 8/4 (二) · 純文字精簡版與萬用導航地圖</p>
+    </header>
+
+    <!-- 本次旅行確定的住宿資訊 -->
+    <div class="info-section">
+        <div class="info-title"><i class="fa-solid fa-house-chimney-user"></i> 本次東京行下榻住所</div>
+        <div class="hotel-card">
+            <div class="hotel-name">📍 Furo 4 人專屬東京住宿點</div>
+            <div class="hotel-desc">
+                已成功設定您的飯店/民宿地址。此處為本次五天四夜的唯一大本營，8/2 前往長岡看煙火時不退房，大行李留在房間，8/3 清晨 5 點返抵東京即可一鍵導航回房究極大補眠！
+            </div>
+            <a href="https://www.google.com/maps/place/Furo/@35.7020612,139.6972998,17z/data=!3m1!4b1!4m9!3m8!1s0x60188da16e6d223b:0xafd7f6230d85a6ef!5m2!4m1!1i2!8m2!3d35.7020612!4d139.6972998!16s%2Fg%2F11y59xf94v!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>一鍵導航回住宿點 (Google Maps)</a>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchDay(1)">7/31<br>D1</button>
+        <button class="tab-btn" onclick="switchDay(2)">8/1<br>D2</button>
+        <button class="tab-btn" onclick="switchDay(3)">8/2<br>D3</button>
+        <button class="tab-btn" onclick="switchDay(4)">8/3<br>D4</button>
+        <button class="tab-btn" onclick="switchDay(5)">8/4<br>D5</button>
+    </div>
+
+    <div class="container">
+
+        <!-- =================== DAY 1 =================== -->
+        <div id="day1" class="day-content active">
+            <div class="timeline-item">
+                <div class="item-body">
+                    <span class="item-time">13:15 ~ 16:30</span>
+                    <div class="item-title">抵達東京 ➔ 直奔新宿</div>
+                    <div class="item-route"><i class="fa-solid fa-train"></i>交通：成田機場搭乘【成田特快 N'EX】直達新宿車站</div>
+                    <div class="item-desc">辦理入境後搭乘 N'EX（車程約80分鐘）免轉車直達新宿。下車後直接開啟網頁上方的住所導航，前往 Check-in 卸下行李。</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Shinjuku+Station" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>東京 新宿車站 Map</a>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="item-body">
+                    <span class="item-time">17:00 ~ 19:30</span>
+                    <div class="item-title">澀谷十字路口 X SHIBUYA SKY 絕美日落</div>
+                    <div class="item-route"><i class="fa-solid fa-subway"></i>交通：新宿搭乘山手線至【澀谷站】</div>
+                    <div class="item-desc">朝聖世界最震撼的「澀谷十字路口」，並登上頂樓的 <strong>SHIBUYA SKY</strong> 俯瞰東京。</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=SHIBUYA+SKY" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>SHIBUYA SKY Map</a>
+                    
+                    <div class="restaurant-box">
+                        <h4><i class="fa-solid fa-utensils"></i> 澀谷地區名店參考：</h4>
+                        <div class="food-item"><strong>● 極味や 漢堡排 (澀谷PARCO店)：</strong>超人氣黑毛和牛漢堡排。<span class="tag-walkin">現場排隊 (建議16:30前卡位)</span></div>
+                        <div class="food-item"><strong>● 挽肉與米 (澀谷店)：</strong>炭火現烤直球對決的漢堡排名店。<span class="tag-booking">每週五早上官網開放線上預約</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="item-body">
+                    <span class="item-time">19:30 ~ 22:00</span>
+                    <div class="item-title">新宿不夜城巡禮：3D 巨大貓咪與歌舞伎町</div>
+                    <div class="item-route"><i class="fa-solid fa-shoe-prints"></i>步行巡禮</div>
+                    <div class="item-desc">回新宿漫步於歌舞伎町，觀看新宿東口廣場牆上的 3D 巨大貓咪、格拉斯麗酒店的巨大哥吉拉頭像。</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Gracery+Shinjuku+Godzilla" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>歌舞伎町 哥吉拉 Map</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== DAY 2 =================== -->
+        <div id="day2" class="day-content">
+            <div class="option-container">
+                <div class="option-title"><i class="fa-solid fa-cloud-sun"></i> 今日為完整大時段，請依天氣與喜好切換方案：</div>
+                <div class="option-buttons">
+                    <button id="btn-optD" class="opt-btn active" onclick="switchOption('D')">方案 D<br>(高尾山古寺)</button>
+                    <button id="btn-optE" class="opt-btn" onclick="switchOption('E')">方案 E<br>(奧多摩祕境)</button>
+                    <button id="btn-optF" class="opt-btn" onclick="switchOption('F')">方案 F<br>(川越小江戶)</button>
+                </div>
+            </div>
+
+            <!-- Day 2 - 方案 D -->
+            <div id="optD" class="sub-option active">
+                <div class="timeline-item option">
+                    <div class="item-body">
+                        <span class="item-time">08:00 ~ 13:30</span>
+                        <div class="item-title">【方案 D】高尾山健行吸氧 X 富士山遠眺 X 溫泉</div>
+                        <div class="item-route"><i class="fa-solid fa-train"></i>交通：新宿車站搭乘【京王線特急】直達【高尾山口站】</div>
+                        <div class="item-desc">搭乘傾斜度日本第一的登山纜車上山，山頂觀景台天氣好時可看見<strong>富士山</strong>。下山後直接去車站旁的 **極樂湯** 泡天然露天溫泉。</div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Keio+Takaosanguchi+Station" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>高尾山口站/極樂湯 Map</a>
+                        
+                        <div class="restaurant-box">
+                            <h4><i class="fa-solid fa-utensils"></i> 高尾山必吃美食：</h4>
+                            <div class="food-item"><strong>● 高橋家 (たかはしや)：</strong>擁有180年歷史，招牌「山藥泥蕎麥麵」冰涼彈牙。<span class="tag-walkin">現場排隊</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item option">
+                    <div class="item-body">
+                        <span class="item-time">14:00 ~ 17:30</span>
+                        <div class="item-title">調布深大寺老街散策 X 鬼太郎妖怪茶屋</div>
+                        <div class="item-route"><i class="fa-solid fa-bus"></i>交通：京王線【調布站】轉乘京王巴士前往深大寺</div>
+                        <div class="item-desc">古木泉水環繞的深大寺充滿江戶感。寺前的「鬼太郎茶屋」擁有100年以上歷史，可在這裡吃紅豆湯圓。</div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Jindaiji+Temple+Chofu" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>深大寺 Map</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 - 方案 E -->
+            <div id="optE" class="sub-option">
+                <div class="timeline-item option" style="border-left-color: #38761d;">
+                    <div class="item-body">
+                        <span class="item-time">07:45 ~ 13:30</span>
+                        <div class="item-title">【方案 E】奧多摩湖麥山浮橋 X 11°C 避暑日原鐘乳洞</div>
+                        <div class="item-route"><i class="fa-solid fa-train"></i>交通：新宿搭 JR 中央線・青梅線至【奧多摩站】</div>
+                        <div class="item-desc">走在翡翠綠湖面上的**麥山浮橋（汽油桶浮橋）**。接著前往**日原鐘乳洞**，洞內長年酷涼 11°C，夏天避暑完美去處！</div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Lake+Okutama" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>奧多摩湖 Map</a>
+                        
+                        <div class="restaurant-box">
+                            <h4><i class="fa-solid fa-utensils"></i> 奧多摩在地名店：</h4>
+                            <div class="food-item"><strong>● 釜飯 中島 (ちわき)：</strong>在日式老民房中享用在地山菜現炊的釜飯。<span class="tag-walkin">現場排隊</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item option" style="border-left-color: #38761d;">
+                    <div class="item-body">
+                        <span class="item-time">14:00 ~ 17:00</span>
+                        <div class="item-title">澤乃井溪谷清酒微醺 ➔ 青梅昭和復古老街</div>
+                        <div class="item-route"><i class="fa-solid fa-train"></i>交通：JR 青梅線延線（澤井站、青梅站）</div>
+                        <div class="item-desc">前往300年歷史的【澤乃井酒造】清酒庭園在溪谷旁對飲。隨後去【青梅站】觀賞滿街的昭和時代手繪舊電影看板。</div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Ome+Station" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>青梅車站 Map</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 - 方案 F -->
+            <div id="optF" class="sub-option">
+                <div class="timeline-item option" style="border-left-color: #e69138;">
+                    <div class="item-body">
+                        <span class="item-time">08:30 ~ 12:00</span>
+                        <div class="item-title">【方案 F】川越小江戶 ➔ 冰川神社夏季風鈴祭</div>
+                        <div class="item-route"><i class="fa-solid fa-train"></i>交通：西武新宿站搭乘【特急Red Arrow號】直達【本川越】</div>
+                        <div class="item-desc">前往1500年古廟。盛夏期間會舉辦浪漫的「緣結風鈴祭」，掛滿數千個彩色江戶手工風鈴，極美。</div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Kawagoe+Hikawa+Shrine" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>川越冰川神社 Map</a>
+                    </div>
+                </div>
+                <div class="timeline-item option" style="border-left-color: #e69138;">
+                    <div class="item-body">
+                        <span class="item-time">12:00 ~ 16:30</span>
+                        <div class="item-title">江戶藏造老街巡禮 X 傳統黑磚建築健走</div>
+                        <div class="item-route"><i class="fa-solid fa-shoe-prints"></i>川越老街全步行</div>
+                        <div class="item-desc">朝聖流傳百年的鐘樓「時之鐘」，4 人一同大範圍走訪傳統柑仔店聚集的「菓子屋橫丁」與江戶風星巴克。</div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Kawagoe+Toki+no+Kane" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>川越 時之鐘 Map</a>
+                        
+                        <div class="restaurant-box">
+                            <h4><i class="fa-solid fa-utensils"></i> 川越百年鰻魚飯名店：</h4>
+                            <div class="food-item"><strong>● 小川菊 (おがきく)：</strong>傳承200年秘製醬汁的頂級炭火鰻魚飯。<span class="tag-walkin">現場取號碼牌 (建議11:00前去取)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 新宿晚餐 -->
+            <div class="timeline-item">
+                <div class="item-body">
+                    <span class="item-time">18:30 ~ 21:30</span>
+                    <div class="item-title">回到新宿：4人極致和牛燒肉大餐</div>
+                    <div class="item-desc">傍晚回新宿大口吃肉補回體力，準備迎接明天的煙火長途特攻！</div>
+                    <div class="restaurant-box">
+                        <h4><i class="fa-solid fa-utensils"></i> 新宿頂級燒肉推薦：</h4>
+                        <div class="food-item"><strong>● 敘敘苑 (新宿中央東口店)：</strong>高評價高級燒肉，可俯瞰新宿夜景。<span class="tag-booking">強烈建議提早1個月官網預約</span></div>
+                        <div class="food-item"><strong>● 六歌仙 (別館)：</strong>頂級黑毛和牛、松阪牛、帝王蟹燒肉吃到飽。<span class="tag-booking">強烈建議提早1個月官網預約</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== DAY 3 =================== -->
+        <div id="day3" class="day-content">
+            <div class="timeline-item">
+                <div class="item-body">
+                    <span class="item-time">09:00 ~ 11:00</span>
+                    <div class="item-title">早晨悠閒蓄能 ➔ 精簡隨身行李</div>
+                    <div class="item-desc">大行李直接鎖在住所中。4 人攜帶行動電源、防曬用品與輕便外套（車上冷氣強）即可出發。</div>
+                </div>
+            </div>
+
+            <div class="timeline-item important">
+                <div class="item-body">
+                    <span class="item-time">11:30 準時</span>
+                    <div class="item-title">新宿 i-Land Tower 前集合 ➔ 長岡煙火專車出發</div>
+                    <div class="item-route"><i class="fa-solid fa-bus"></i>交通：新宿 i-Land Tower 紅色「LOVE」巨型裝置藝術前集合</div>
+                    <div class="item-desc"><strong>【千萬不能遲到】</strong> 4 人準時向大巴專車報到。上車後即可開啟狂睡補眠模式，一路直達新潟長岡會場。</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Shinjuku+i-Land+Tower+LOVE+Object" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>新宿 LOVE 集合點 Map</a>
+                </div>
+            </div>
+
+            <div class="timeline-item important">
+                <div class="item-body">
+                    <span class="item-time">16:30 ~ 21:15</span>
+                    <div class="item-title">新潟長岡祭大花火大會：一生必看一次的震撼</div>
+                    <div class="item-route"><i class="fa-solid fa-fireworks"></i>新潟長岡市信濃川河川敷</div>
+                    <div class="item-desc">抵達後入座。開拓現場密密麻麻的「屋台」小吃攤（買炒麵、章魚燒、冰啤酒）。**19:20 煙火盛大施放**，寬達2公里的復興祈願煙火「Phoenix」在歌聲中炸裂，絕對震撼到落淚。</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Nagaoka+Chitose+Shinano+River+Fireworks" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>長岡煙火會場區域 Map</a>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="item-body">
+                    <span class="item-time">22:00 ~ 05:00</span>
+                    <div class="item-title">回程夜行巴士：一路睡回東京</div>
+                    <div class="item-desc">煙火結束後跟隨指示返回專車，4 人在車上好好睡覺。巴士會深夜跨越群山，清晨返抵出發地新宿。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== DAY 4 =================== -->
+        <div id="day4" class="day-content">
+            <div class="timeline-item important">
+                <div class="item-body">
+                    <span class="item-time">05:00 ~ 12:00</span>
+                    <div class="item-title">返抵新宿 ➔ 一鍵導航回房究極大補眠</div>
+                    <div class="item-route"><i class="fa-solid fa-bed"></i>一鍵直奔大本營</div>
+                    <div class="item-desc">清晨5:00大巴返抵新宿。<strong>點擊網頁最上方的【一鍵導航回住宿點】按鈕</strong>，4人秒速走回房間。洗個超舒服的熱水澡，立刻躺平大補眠到中午！</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="item-body">
+                    <span class="item-time">13:00 ~ 18:00</span>
+                    <div class="item-title">鐵人回血日：室內定點兩選一（完全不曬太陽）</div>
+                    <div class="item-desc">
+                        睡飽後，下午安排完全待在冷氣房的靜態吹冷氣購物行程：
+                        <ul>
+                            <li><strong>方案 A（二次元與潮流）：</strong>搭山手線去【池袋】。逛全日本最大的 Animate 總店與不曬太陽的 Sunshine City 太陽城。</li>
+                            <li><strong>方案 B（質感購物）：</strong>搭地鐵去【銀座】。逛旗艦級的 12 層樓高 UNIQLO 與全日最大無印良品。</li>
+                        </ul>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Ginza+Tokyo+Shopping" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>銀座 核心商圈 Map</a>
+                    
+                    <div class="restaurant-box">
+                        <h4><i class="fa-solid fa-utensils"></i> 下午茶與舒壓晚餐推薦：</h4>
+                        <div class="food-item"><strong>● 銀座 喫茶You：</strong>全東京最著名的元祖級滑嫩歐姆蛋包飯。<span class="tag-walkin">現場排隊</span></div>
+                        <div class="food-item"><strong>● 炸牛元村 (牛かつ もと村 新宿店)：</strong>外酥內嫩的黃金炸牛排，可在石板上加熱。<span class="tag-walkin">現場排隊</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== DAY 5 =================== -->
+        <div id="day5" class="day-content">
+            <div class="timeline-item">
+                <div class="item-body">
+                    <span class="item-time">09:30 ~ 11:30</span>
+                    <div class="item-title">辦理退房寄放行李 ➔ 東京車站文藝散步</div>
+                    <div class="item-desc">在住所辦理 Check-out 並把行李暫寄（或寄放在車站置物櫃）。搭車前往【東京車站】，欣賞宏偉的丸之內百年紅磚站體，在站前廣場拍下大合照。</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Station+Marunouchi+Exit" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>東京車站 丸之內口 Map</a>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="item-body">
+                    <span class="item-time">11:30 ~ 15:30</span>
+                    <div class="item-title">東京一番街拉麵 ➔ 伴手禮最後瘋狂大出清</div>
+                    <div class="item-route"><i class="fa-solid fa-bag-shopping"></i>東京車站一番街 B1</div>
+                    <div class="item-desc">在一番街的「拉麵一番街」享用午餐。隨後開啟火力全開的伴手禮瘋狂掃貨模式，將 Tokyo Banana、New York Perfect Cheese 起司脆餅一次買齊。</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Station+First+Avenue" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i>東京車站 一番街 Map</a>
+                    
+                    <div class="restaurant-box">
+                        <h4><i class="fa-solid fa-utensils"></i> 東京車站一番街必吃拉麵：</h4>
+                        <div class="food-item"><strong>● 六厘舍 (東京車站店)：</strong>極致濃郁的招牌豚骨魚介沾麵。<span class="tag-walkin">現場排隊</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item important">
+                <div class="item-body">
+                    <span class="item-time">15:30 ~ 18:00</span>
+                    <div class="item-title">領回行李 ➔ 搭乘 N'EX 直達成田機場</div>
+                    <div class="item-route"><i class="fa-solid fa-plane"></i>交通：搭乘【成田特快 N'EX】直達機場航廈</div>
+                    <div class="item-desc">拿回寄存的行李，搭乘 N'EX 專車直奔成田機場，預計 18:00 前抵達航廈，保留充足時間辦理登機與逛機場免稅店。</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="item-body">
+                    <span class="item-time">20:00 ~</span>
+                    <div class="item-title">班機起飛 ➔ 台灣</div>
+                    <div class="item-desc">20:00 航班起飛。4 人在飛機上分享長岡煙火的震撼影片、清點戰利品，完美結束這趟精實熱血的東京長岡大特攻！</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-info">
+            <p>© 2026 東京＋長岡煙火特攻 4人專屬行程表 · 祝旅途愉快！</p>
+        </div>
+    </div>
+
+    <script>
+        function switchDay(dayNum) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach((tab, index) => {
+                if (index === dayNum - 1) tab.classList.add('active');
+                else tab.classList.remove('active');
+            });
+
+            const contents = document.querySelectorAll('.day-content');
+            contents.forEach((content, index) => {
+                if (index === dayNum - 1) content.classList.add('active');
+                else content.classList.remove('active');
+            });
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function switchOption(optLetter) {
+            const buttons = document.querySelectorAll('.opt-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-opt' + optLetter).classList.add('active');
+
+            const subOpts = document.querySelectorAll('.sub-option');
+            subOpts.forEach(opt => opt.classList.remove('active'));
+            document.getElementById('opt' + optLetter).classList.add('active');
+        }
+    </script>
+</body>
+</html>
